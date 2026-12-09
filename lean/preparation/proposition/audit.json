@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint M is excluded and the upper endpoint 2M is included. At M = 16 the block is 17 through 32.",
+      "clause": "block",
+      "conclusion": "The finite block contains exactly M values, with the same members used by the order, progression and guard requirements.",
+      "definitions": "Finset.Icc (M + 1) (2 * M) represents the half-open integer interval (M, 2M] since integer k > M is equivalent to k ≥ M + 1.",
+      "dependencies": "Mathlib's natural Finset.Icc provides the inclusive membership bounds. The successor M + 1 implements the strict lower bound.",
+      "hypotheses": "Because M ≥ 16, each integer member is positive and is represented faithfully in the natural-number interval.",
+      "nonvacuity": "The condition M ≥ 16 gives M + 1 ≤ 2M, and the block is already nonempty at the first allowed scale.",
+      "quantifiers": "There is a block for each integer scale M ≥ 16, and membership ranges over all integers strictly above M through 2M.",
+      "scope_and_credit": "Kasel's Definition 15 uses the block (M, 2M] for every integer M ≥ 16. The word dyadic applies to scales used in the separate reduction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At M = 16 the finite order has sixteen distinct members. An endpoint that also occurs under another role receives one rank as the same integer.",
+      "clause": "strict-linear-order",
+      "conclusion": "Every rank witness yields a source order. Conversely the predecessor count embeds every finite source order into the naturals and extends arbitrarily outside the block.",
+      "definitions": "Compare two block values by strict natural rank. Injectivity gives comparison of any two distinct members, and natural strict order gives transitivity and irreflexivity.",
+      "dependencies": "Rank representation uses Set.InjOn and finiteness. When a precedes b, the predecessors of a form a proper subset of the predecessors of b because b has a as an extra predecessor.",
+      "hypotheses": "Injectivity is required exactly on the block. All progression values and all guard endpoints lie there at the admitted scales.",
+      "nonvacuity": "The identity rank already shows the order representation is inhabited on every block. Feasibility additionally requires the two constraints from Definition 15.",
+      "quantifiers": "At each fixed scale, feasibility existentially quantifies a rank function whose restriction defines one order on the entire finite block.",
+      "scope_and_credit": "Definition 15 supplies the strict linear-order witness. The Lean target encodes this witness via natural comparisons and injectivity on the finite domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The triple 17, 18, 19 is tested at the first scale. Repeated values fail the strict value-order hypotheses and cannot count as a progression.",
+      "clause": "forbidden-progressions",
+      "conclusion": "Both the increasing pattern rank a < rank b < rank c and the decreasing pattern rank c < rank b < rank a are forbidden.",
+      "definitions": "For a < b < c, a + c = 2b is equivalent to equality of the two positive consecutive gaps. The ranks compare positions in the witness order.",
+      "dependencies": "Membership uses the frozen block definition. Natural addition and multiplication compute the same midpoint equation as integer arithmetic on these positive values.",
+      "hypotheses": "All three values must belong to the finite block, and a < b < c makes them pairwise distinct before either rank pattern is tested.",
+      "nonvacuity": "Every allowed block contains the consecutive triple M + 1, M + 2, M + 3. Its increasing ordering by numerical value violates APFree.",
+      "quantifiers": "The Lean universal quantifiers test every triple of block members that is increasing in numerical value and satisfies the progression equation.",
+      "scope_and_credit": "The two exclusions are exactly Definition 15(i) on p. 8. The order is local to one finite block and does not carry an infinite order-type condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At (x, j) = (16, 8) the guard is the included endpoint 2M. At M = 16 distinct pairs may share a value but each guard exceeds its own bottom by M + j − x ≥ 1.",
+      "clause": "guard-precedences",
+      "conclusion": "The inequality rank (2M + 2j − x) < rank (M + j) has the paper's direction for each admissible pair.",
+      "definitions": "The guard t_(x−2j) is 2M + 2j − x, and the bottom b_j is M + j. Strict inequality of ranks makes the guard precede the bottom.",
+      "dependencies": "Natural division gives the floor of x/2. The guard lower bound proves 2M + 2j ≥ x, so natural subtraction agrees with integer subtraction.",
+      "hypotheses": "From M ≥ 16 and j ≥ 1 the guard is at least 2M − 14 ≥ M + 2. From 2j ≤ x it is at most 2M. The bottom is in [M + 1, M + 8].",
+      "nonvacuity": "At M = 16, x = 16 and j = 1 give guard 18 and bottom 17, two distinct block elements with the required strict comparison of ranks.",
+      "quantifiers": "For x = 15 the universal range for j is 1 through 7, and for x = 16 it is 1 through 8. All fifteen instances are required.",
+      "scope_and_credit": "The complete list is Definition 15(ii) on p. 8. The three precedence constraints of Theorem 22 are among these fifteen instances.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "M = 16 and M = 17 are both included. The target excludes M ≤ 15, where the paper notes possible collision between a guard and its own bottom.",
+      "clause": "all-scales-infeasible",
+      "conclusion": "The theorem to prove is that there exists no feasible order at each admitted scale. One feasible order at any admitted scale would refute the proposition.",
+      "definitions": "Feasible packages an injective rank together with APFree and Guards, so its negation excludes exactly the existence of a witness for OG(M).",
+      "dependencies": "The claim unfolds through Feasible, APFree, Guards and block. The recorded TrureTuring proof divides the allowed scales into even and odd cases.",
+      "hypotheses": "The only scale hypothesis in the target is 16 ≤ M. Both order conditions are inside the existential whose negation is asserted.",
+      "nonvacuity": "The antecedent holds at infinitely many scales, starting at 16, and any purported rank must meet the actual progression and precedence tests on its block.",
+      "quantifiers": "The outer quantifier ranges over every natural M with M ≥ 16, covering all integer scales in the paper and every residue class modulo eight.",
+      "scope_and_credit": "Remark 30 is Kasel's 2026 conjecture. Theorem 22 and Proposition 18 give the paper's partial results, and the TrureTuring result is credited for the full proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2ced6cf24a1896e32f4667c2de5ce8fd16b32b081d1b9b8f65369a525ea101a8",
+  "repository": "lean4human/L4H-20261209-100508-8225-KaselOrderGadgetAllScales",
+  "reviewer_operation": "site-review-iNITa_8PJgZEzGT_pS2IJdlEteksKWw_EWBBsYdqOHY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark 30 on p. 14 conjectures infeasibility of the full order gadget at each scale M ≥ 16. Definition 15 on p. 8 defines that gadget on the finite integer interval (M, 2M], with both monotone rank patterns excluded on every in-block arithmetic progression and all fifteen guard precedences required. A strict linear order on the finite block is represented in both directions by an injective natural ranking. For allowed indices both guard endpoints lie in the block and the guard computation agrees with integer arithmetic. Expanding Feasible thus gives the existence of exactly the source witness, and the universal negation preserves the original scale and conclusion. Kasel's residue-zero theorem and the recorded finite checks are partial evidence for the all-scale statement. The full formal proof is credited to the TrureTuring resolution.",
+  "source_digest": "3967f3fde73969a27dfd9116d867aef1f7fed2df5c915e520bbee650628de835",
+  "target_id": "proposition"
+}
