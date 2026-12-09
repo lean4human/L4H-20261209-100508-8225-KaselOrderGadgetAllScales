@@ -24,6 +24,30 @@
           "value": "该猜想为每个满足 M ≥ 16 的整数块 (M, 2M] 给出有限线性序障碍，将排除厄尔德什–格雷厄姆二部划分排列问题中典范二进划分时所用的剩余类障碍推广到全部尺度。"
         }
       },
+      "review": {
+        "boundary_cases": "The block starts at M + 1 and includes 2M. The pairs for x = 15 have j from 1 through 7, and the pairs for x = 16 have j from 1 through 8. At (16, 8) the guard is 2M. At M = 16 every guarded pair is distinct since the guard exceeds its bottom by M + j − x ≥ 1.",
+        "correspondence": {
+          "conclusion": "At every admissible scale no strict linear order satisfies those requirements. The target expresses this as the negation of the existence of a feasible ranking at each M ≥ 16.",
+          "correspondence": "Membership in the finite interval and the equation a + c = 2b select the paper's triples. Rank inequalities express strict precedence. The guard and bottom are in the block at each allowed index, and the natural subtraction computes the paper's guard value.",
+          "definitions": "The half-open integer interval is the finite set from M + 1 through 2M. An injective natural ranking induces a strict linear order on the block, and every such order is recovered by taking the number of predecessors as the rank.",
+          "hypotheses": "The scale M is an integer at least 16. Feasibility asks for both exclusions of monotone in-block three-term arithmetic progressions and all guard precedences for x equal to 15 or 16 and 1 ≤ j ≤ floor(x/2).",
+          "reviewer": "site-review-iNITa_8PJgZEzGT_pS2IJdlEteksKWw_EWBBsYdqOHY",
+          "scope": "Kasel proves the three-guard obstruction for M divisible by eight in Theorem 22 and reports finite verdicts in Proposition 18. Remark 30 asks for all integer scales at least 16. The Erdős–Graham two-set problem has its own statement in §1 and Remark 30.",
+          "source_statement": "William Kasel states the all-scale conjecture in arXiv:2609.02939v1, §6, Remark 30, p. 14. Definition 15 in §5, p. 8 specifies the order gadget."
+        },
+        "dependencies": "The frozen statement uses Mathlib's finite natural interval and injectivity on a set. The correspondence uses the finite predecessor-count representation of a linear order and the arithmetic bounds on both endpoints of every guard pair.",
+        "domains": "M, a, b, c, x and j are natural numbers in Lean. Every integer within their stated ranges is positive. The relative order is on the finite block and is encoded by a function from naturals to naturals that is injective on the block.",
+        "evidence": {
+          "audit_sha256": "753a2d17feb75777b1bf5680abfb589149e0ac0a5b9df60dc0f2688830c3638d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2ced6cf24a1896e32f4667c2de5ce8fd16b32b081d1b9b8f65369a525ea101a8"
+        },
+        "nonvacuity": "At M = 16 the block contains 16 elements, including the triple 17, 18, 19, and all fifteen guard pairs are genuine pairs in that block. The natural identity map is an injective ranking before imposing the two feasibility conditions.",
+        "preparer": "site-publication-65bc18cfe4c9eda4c979721ae023667e4b599644",
+        "reviewer": "site-review-iNITa_8PJgZEzGT_pS2IJdlEteksKWw_EWBBsYdqOHY",
+        "source_sha256": "3967f3fde73969a27dfd9116d867aef1f7fed2df5c915e520bbee650628de835",
+        "target_digest": "40767eacae593b12d0c1e6f2665632ef6e57256e971f571c9b3f8586ecedd75f"
+      },
       "source": {
         "authors": [
           "William Kasel"
@@ -34,7 +58,7 @@
         "revision": "65bc18cfe4c9eda4c979721ae023667e4b599644",
         "sha256": "3967f3fde73969a27dfd9116d867aef1f7fed2df5c915e520bbee650628de835"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40767eacae593b12d0c1e6f2665632ef6e57256e971f571c9b3f8586ecedd75f"
     }
   }
