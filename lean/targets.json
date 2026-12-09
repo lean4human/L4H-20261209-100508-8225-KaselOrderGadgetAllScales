@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100508-8225-KaselOrderGadgetAllScales",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $M \\ge 16$, the order gadget $\\mathrm{OG}(M)$ is infeasible. That is, no strict linear order $\\prec$ on the integers $\\{M+1,\\ldots,2M\\}$ satisfies both conditions below.",
+          "title": "Kasel’s all-scale order gadget conjecture for the Erdős–Graham two-set permutation problem",
+          "value": "The conjecture gives a finite-order obstruction on every block (M, 2M] with M ≥ 16. It extends the residue-class obstruction used to rule out the canonical dyadic partition in the Erdős–Graham two-set permutation problem."
+        },
+        "zh": {
+          "statement": "对每个整数 $M\\ge 16$，序约束系统 $\\mathrm{OG}(M)$ 均不可行。也就是说，整数块 $\\{M+1,\\ldots,2M\\}$ 上不存在同时满足下列两条条件的严格线性序 $\\prec$。",
+          "title": "厄尔德什–格雷厄姆二部划分排列问题中的 Kasel 全尺度序约束猜想",
+          "value": "该猜想为每个满足 M ≥ 16 的整数块 (M, 2M] 给出有限线性序障碍，将排除厄尔德什–格雷厄姆二部划分排列问题中典范二进划分时所用的剩余类障碍推广到全部尺度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "William Kasel"
+        ],
+        "locator": "arXiv:2609.02939v1, §6, Remark 30, p. 14, and §5, Definition 15, p. 8. 第 6 节第 14 页注记 30 及第 5 节第 8 页定义 15。",
+        "path": "README.md",
+        "prior_credit": "William Kasel posed the all-scale conjecture in Remark 30. His Theorem 22 proves infeasibility on the residue class M ≡ 0 (mod 8) using the three-guard core, and Proposition 18 reports finite-scale checks. TrureTuring records a proof for every M ≥ 16 as D5.S3.Combinatorics.ErdosGrahamOrderGadget.result at dev snapshot 535a61d9363636db5c5fc9d172ae6101e76f057a.",
+        "revision": "65bc18cfe4c9eda4c979721ae023667e4b599644",
+        "sha256": "3967f3fde73969a27dfd9116d867aef1f7fed2df5c915e520bbee650628de835"
+      },
+      "state": "preparing",
+      "target_digest": "40767eacae593b12d0c1e6f2665632ef6e57256e971f571c9b3f8586ecedd75f"
+    }
+  }
 }
